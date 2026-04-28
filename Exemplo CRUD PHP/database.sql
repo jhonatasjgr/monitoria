@@ -1,0 +1,15 @@
+CREATE DATABASE IF NOT EXISTS todo_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE todo_app;
+
+CREATE TABLE IF NOT EXISTS tarefas (
+  id_tarefa INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(120) NOT NULL,
+  concluida TINYINT(1) NOT NULL DEFAULT 0,
+  data_criacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  data_atualizacao TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO tarefas (titulo, concluida)
+VALUES
+  ('Estudar CRUD com PHP', 0),
+  ('Criar To Do List sem JavaScript', 1);
